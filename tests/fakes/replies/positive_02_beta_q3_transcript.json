@@ -1,0 +1,9 @@
+{
+  "figures": [
+    {"metric": "diluted EPS", "period": "Q3", "value": "$1.20", "page": 1, "quote": "GAAP diluted earnings per share were $1.20 for the quarter."},
+    {"metric": "adjusted diluted EPS", "period": "Q3", "value": "$1.55", "page": 1, "quote": "Adjusted diluted earnings per share were $1.55 for the quarter."}
+  ],
+  "risks": [
+    {"category": "guidance", "page": 1, "quote": "We expect full-year revenue of $5.2 billion."}
+  ]
+}

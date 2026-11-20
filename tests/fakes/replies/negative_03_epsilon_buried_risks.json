@@ -1,0 +1,8 @@
+{
+  "figures": [
+    {"metric": "revenue", "period": "FY2025", "value": "$980.4", "page": 1, "quote": "Revenue for FY2025 was $980.4 million."}
+  ],
+  "risks": [
+    {"category": "regulatory_investigation", "page": 2, "quote": "The company is subject to a regulatory investigation by the SEC."}
+  ]
+}

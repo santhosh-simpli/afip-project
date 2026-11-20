@@ -1,0 +1,7 @@
+{
+  "figures": [
+    {"metric": "revenue", "period": "FY2025", "value": "40", "page": 1, "quote": "Revenue growth for FY2025 was low-to-mid 40s."},
+    {"metric": "net income", "period": "FY2025", "value": "$100", "page": 1, "quote": "Net income exceeded $100 million in FY2025."}
+  ],
+  "risks": []
+}

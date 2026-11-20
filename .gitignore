@@ -1,0 +1,7 @@
+__pycache__/
+.pytest_tmp/
+.pytest_cache/
+out/
+out_demo/
+*.tmp
+.venv/

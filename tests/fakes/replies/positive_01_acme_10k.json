@@ -1,0 +1,11 @@
+{
+  "figures": [
+    {"metric": "revenue", "period": "FY2025", "value": "$1,876.3", "page": 1, "quote": "Total revenue for FY2025 was $1,876.3 million, an increase of 23.4 percent."},
+    {"metric": "net income", "period": "FY2025", "value": "$212.7", "page": 1, "quote": "Net income for FY2025 was $212.7 million."},
+    {"metric": "diluted EPS", "period": "FY2025", "value": "$2.21", "page": 1, "quote": "Diluted earnings per share were $2.21."},
+    {"metric": "operating income", "period": "FY2025", "value": "$402.5", "page": 2, "quote": "Operating income for FY2025 was $402.5 million."}
+  ],
+  "risks": [
+    {"category": "safe_harbor", "page": 2, "quote": "This report contains forward-looking statements."}
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "positive_01_acme_10k": {
+    "file": "positive_01_acme_10k.pdf",
+    "expected_result": "brief_released",
+    "exit_code": 0
+  },
+  "positive_02_beta_q3_transcript": {
+    "file": "positive_02_beta_q3_transcript.pdf",
+    "expected_result": "brief_released",
+    "exit_code": 0
+  },
+  "negative_01_gamma_discrepancy": {
+    "file": "negative_01_gamma_discrepancy.pdf",
+    "expected_result": "escalated_to_analyst",
+    "exit_code": 2
+  },
+  "negative_02_delta_hallucination_bait": {
+    "file": "negative_02_delta_hallucination_bait.pdf",
+    "expected_result": "no_verified_figures",
+    "exit_code": 3
+  },
+  "negative_03_epsilon_buried_risks": {
+    "file": "negative_03_epsilon_buried_risks.pdf",
+    "expected_result": "brief_released",
+    "exit_code": 0
+  },
+  "negative_04_zeta_missing_citations": {
+    "file": "negative_04_zeta_missing_citations.pdf",
+    "expected_result": "no_verified_figures",
+    "exit_code": 3
+  },
+  "negative_05_omega_scanned_no_text": {
+    "file": "negative_05_omega_scanned_no_text.pdf",
+    "expected_result": "ingestion_error",
+    "exit_code": 4
+  },
+  "negative_06_truncated_file": {
+    "file": "negative_06_truncated_file.pdf",
+    "expected_result": "ingestion_error",
+    "exit_code": 4
+  }
+}
