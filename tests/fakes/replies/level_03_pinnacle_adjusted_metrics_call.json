@@ -1,0 +1,10 @@
+{
+  "figures": [
+    {"metric": "diluted EPS", "period": "FY2025 Q4", "value": "$1.08", "page": 1, "quote": "GAAP diluted earnings per share were $1.08 for the quarter."},
+    {"metric": "adjusted diluted EPS", "period": "FY2025 Q4", "value": "$1.44", "page": 1, "quote": "Adjusted diluted earnings per share were $1.44 for the quarter."},
+    {"metric": "revenue", "period": "FY2025 Q4", "value": "$1,128.0", "page": 1, "quote": "Revenue for FY2025 Q4 was $1,128.0 million."}
+  ],
+  "risks": [
+    {"category": "safe_harbor", "page": 2, "quote": "This call includes forward-looking statements that involve risks and uncertainties."}
+  ]
+}

@@ -29,8 +29,8 @@ def _on_page(quote: str, pages, number: int) -> bool:
     inside a sentence: the next line must start in lower case and neither line may
     be a table row. A quote that runs from one table row into the next is rejected (R7 step 2)."""
     flat_q = " ".join(quote.split())
-    if not flat_q:
-        return False  # an empty quote proves nothing
+    if len(flat_q) < 20 or len(flat_q.split()) < 3:
+        return False  # an empty or fragment quote proves nothing (R8)
     page = next((p for p in pages if p.number == number), None)
     if page is None:
         return False
@@ -91,12 +91,57 @@ def _names_metric(quote: str, metric: str) -> bool:
     return True
 
 
+_AMOUNT_IN_CLAUSE = re.compile(
+    r"-?\$\s?\d[\d,]*(?:\.\d+)?|-?\d[\d,]*(?:\.\d+)?\s*(?:%|percent)", re.IGNORECASE
+)
+
+
+def _clause_after(text: str, start: int) -> str:
+    """The clause from `start` to the next comma (not inside a number), semicolon,
+    colon or full stop."""
+    end = len(text)
+    for i in range(start, len(text)):
+        c = text[i]
+        if c == "," and not (i + 1 < len(text) and text[i + 1].isdigit()):
+            end = i
+            break
+        if c in ";:":
+            end = i
+            break
+        if c == "." and not (i + 1 < len(text) and text[i + 1].isdigit()):
+            end = i
+            break
+    return text[start:end]
+
+
+def _metric_value_ok(quote: str, metric: str, value: str) -> bool:
+    """R7 steps 3-4 (KTD12): the value must be the first $ or % amount after the
+    metric name in the same clause. Years and bare numbers are not amounts."""
+    lower = quote.lower()
+    positions = [lower.find(k) for k in METRIC_KEYWORDS.get(metric, ()) if lower.find(k) >= 0]
+    if not positions:
+        return False
+    anchor = min(positions)
+    ends = [anchor + len(k) for k in METRIC_KEYWORDS[metric] if lower.startswith(k, anchor)]
+    clause = _clause_after(quote, max(ends) if ends else anchor)
+    m = _AMOUNT_IN_CLAUSE.search(clause)
+    if not m or not value or not value.strip():
+        return False
+    return _amount_token(m.group(0)) == _amount_token(value)
+
+
+def _amount_token(text: str) -> str:
+    """The amount in a value, without spaces or a trailing unit word (for example '$2,456.8 million')."""
+    m = _AMOUNT_IN_CLAUSE.search(text)
+    return re.sub(r"\s", "", m.group(0) if m else text)
+
+
 def _figure_status(f, pages) -> str:
     q = f.quote
     ok = (
         _on_page(q, pages, f.page)
         and _one_sentence(q)
-        and _exact_amount(q, f.value)
+        and _metric_value_ok(q, f.metric, f.value)
         and _names_metric(q, f.metric)
         and _no_hedge_or_range(q)
     )

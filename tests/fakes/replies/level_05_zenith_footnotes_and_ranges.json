@@ -1,0 +1,9 @@
+{
+  "figures": [
+    {"metric": "revenue", "period": "FY2025", "value": "12 percent", "page": 1, "quote": "Revenue growth for FY2025 was between 12 percent and 14 percent."},
+    {"metric": "net income", "period": "FY2025", "value": "$90.0", "page": 1, "quote": "Net income exceeded $90.0 million in FY2025."}
+  ],
+  "risks": [
+    {"category": "regulatory", "page": 3, "quote": "The company is subject to a regulatory investigation by the SEC."}
+  ]
+}

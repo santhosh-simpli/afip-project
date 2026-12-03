@@ -34,7 +34,9 @@ def test_every_figure_in_a_released_brief_has_a_quote_found_on_its_page(name, tm
     pages = {p.number: p.text.replace("\n", " ") for p in read_pages(FIX / f"{name}.pdf")}
     reply = json.loads((REPLIES / f"{name}.json").read_text(encoding="utf-8"))
     brief = (tmp_path / "brief.md").read_text(encoding="utf-8")
+    assert any(fig["quote"] in brief for fig in reply["figures"])  # the check must not pass vacuously
     for fig in reply["figures"]:
         if fig["quote"] in brief:
             assert fig["quote"] in pages[fig["page"]]
     assert "$999,999" not in brief
+

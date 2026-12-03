@@ -1,0 +1,9 @@
+{
+  "figures": [
+    {"metric": "revenue", "period": "FY2026 Q2", "value": "$815.2", "page": 1, "quote": "Revenue for FY2026 Q2 was $815.2 million."},
+    {"metric": "revenue", "period": "FY2025 Q2", "value": "$762.9", "page": 1, "quote": "Revenue for FY2025 Q2 was $762.9 million."},
+    {"metric": "operating income", "period": "FY2026 Q2", "value": "$118.4", "page": 1, "quote": "Operating income for FY2026 Q2 was $118.4 million."},
+    {"metric": "free cash flow", "period": "FY2026 Q2", "value": "$74.8", "page": 2, "quote": "Free cash flow for FY2026 Q2 was $74.8 million."}
+  ],
+  "risks": []
+}

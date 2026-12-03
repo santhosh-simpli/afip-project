@@ -26,3 +26,13 @@ def test_missing_key_exits_1_and_names_it(tmp_path, capsys):
     code = main(["brief", str(FIX / "positive_01_acme_10k.pdf"), "--out", str(tmp_path)], environ=env)
     assert code == 1
     assert "ANTHROPIC_API_KEY" in capsys.readouterr().err
+
+
+def test_ingestion_error_message_names_the_file_and_no_brief_is_written(tmp_path, capsys):
+    for name in ("negative_05_omega_scanned_no_text.pdf", "negative_06_truncated_file.pdf"):
+        out = tmp_path / name
+        code = main(["brief", str(FIX / name), "--out", str(out)], environ=GOOD_ENV)
+        err = capsys.readouterr().err
+        assert code == 4
+        assert name in err  # BR-001
+        assert not (out / "brief.md").exists()

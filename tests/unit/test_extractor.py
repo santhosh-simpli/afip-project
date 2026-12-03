@@ -44,6 +44,16 @@ def test_unknown_risk_category_is_dropped():
     assert risks == []
 
 
+def test_valid_risk_proposal_keeps_category_page_and_quote():
+    quote = "This report contains forward-looking statements."
+    reply = _reply(risks=[{"category": "safe_harbor", "page": 1, "quote": quote}])
+    _, risks = extract(PAGES, FakeClaude(reply=reply))
+    assert len(risks) == 1
+    assert risks[0].category == "safe_harbor"
+    assert risks[0].page == 1
+    assert risks[0].quote == quote
+
+
 def test_malformed_json_is_a_claude_error():
     with pytest.raises(ClaudeError) as info:
         extract(PAGES, FakeClaude(reply="{not json"))

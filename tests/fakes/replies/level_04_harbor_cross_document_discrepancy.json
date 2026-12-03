@@ -1,0 +1,8 @@
+{
+  "figures": [
+    {"metric": "revenue", "period": "FY2025", "value": "$2,104.0", "page": 1, "quote": "Revenue for FY2025 was $2,104.0 million."},
+    {"metric": "revenue", "period": "FY2025", "value": "$2,140.0", "page": 2, "quote": "Revenue for FY2025 was $2,140.0 million."},
+    {"metric": "net income", "period": "FY2025", "value": "$188.0", "page": 1, "quote": "Net income for FY2025 was $188.0 million."}
+  ],
+  "risks": []
+}

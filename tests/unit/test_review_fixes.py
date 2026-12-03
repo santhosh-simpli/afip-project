@@ -65,10 +65,10 @@ def test_units_percent_and_negative_values_still_raise_a_discrepancy(v1, v2, q1,
 
 
 def test_unparseable_values_with_different_text_are_flagged_not_skipped():
-    pages = _pages("Revenue was $2.4k for FY2025.", "Revenue table: $2.6k FY2025")
+    pages = _pages("Revenue was $2.4k for FY2025.", "Revenue table was $2.6k for FY2025")
     v = validate_figures(
         [_fig("revenue", "$2.4k", 1, "Revenue was $2.4k for FY2025."),
-         _fig("revenue", "$2.6k", 2, "Revenue table: $2.6k FY2025")],
+         _fig("revenue", "$2.6k", 2, "Revenue table was $2.6k for FY2025")],
         pages,
     )
     assert [x.status for x in v] == ["DISCREPANCY", "DISCREPANCY"]

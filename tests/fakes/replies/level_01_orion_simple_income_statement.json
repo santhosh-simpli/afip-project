@@ -1,0 +1,8 @@
+{
+  "figures": [
+    {"metric": "revenue", "period": "FY2025", "value": "$420.0", "page": 1, "quote": "Revenue for FY2025 was $420.0 million."},
+    {"metric": "net income", "period": "FY2025", "value": "$36.5", "page": 1, "quote": "Net income for FY2025 was $36.5 million."},
+    {"metric": "diluted EPS", "period": "FY2025", "value": "$0.84", "page": 1, "quote": "Diluted earnings per share were $0.84."}
+  ],
+  "risks": []
+}

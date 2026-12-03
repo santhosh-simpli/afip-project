@@ -92,3 +92,16 @@ def test_error_text_never_contains_the_api_key():
         client.propose("prompt")
     assert KEY not in str(info.value)
     assert KEY not in repr(info.value)
+
+
+def test_request_asks_for_the_configured_token_budget():
+    seen = {}
+
+    def opener(req, timeout):
+        seen["body"] = json.loads(req.data)
+        seen["timeout"] = timeout
+        return _Resp(json.dumps({"content": [{"type": "text", "text": "{}"}]}).encode())
+
+    AnthropicClient(api_key=KEY, model="m", opener=opener).propose("p")
+    assert seen["body"]["max_tokens"] == 8192
+    assert seen["timeout"] < 60  # NFR-004: one fixture must finish inside 60 seconds

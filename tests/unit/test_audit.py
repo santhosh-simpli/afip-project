@@ -28,7 +28,8 @@ def test_proposal_entry_holds_locations_and_status_only():
         metric="revenue", period="FY2025", status="VERIFIED", page=1,
         quote_start=0, quote_end=40, value_start=20, value_end=27,
     )
-    assert set(entry) == {"metric", "period", "status", "page", "quote_start", "quote_end", "value_start", "value_end"}
+    assert set(entry) == {"metric", "period", "status", "page", "quote_start", "quote_end", "value_start", "value_end",
+                      "period_start", "period_end"}
     assert "quote" not in entry and "value" not in entry
 
 

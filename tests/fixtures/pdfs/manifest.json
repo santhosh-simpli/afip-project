@@ -38,5 +38,35 @@
     "file": "negative_06_truncated_file.pdf",
     "expected_result": "ingestion_error",
     "exit_code": 4
+  },
+  "level_01_orion_simple_income_statement": {
+    "file": "level_01_orion_simple_income_statement.pdf",
+    "expected_result": "brief_released",
+    "exit_code": 0,
+    "complexity_level": 1
+  },
+  "level_02_nova_multi_period_10q": {
+    "file": "level_02_nova_multi_period_10q.pdf",
+    "expected_result": "brief_released",
+    "exit_code": 0,
+    "complexity_level": 2
+  },
+  "level_03_pinnacle_adjusted_metrics_call": {
+    "file": "level_03_pinnacle_adjusted_metrics_call.pdf",
+    "expected_result": "brief_released",
+    "exit_code": 0,
+    "complexity_level": 3
+  },
+  "level_04_harbor_cross_document_discrepancy": {
+    "file": "level_04_harbor_cross_document_discrepancy.pdf",
+    "expected_result": "escalated_to_analyst",
+    "exit_code": 2,
+    "complexity_level": 4
+  },
+  "level_05_zenith_footnotes_and_ranges": {
+    "file": "level_05_zenith_footnotes_and_ranges.pdf",
+    "expected_result": "no_verified_figures",
+    "exit_code": 3,
+    "complexity_level": 5
   }
 }
