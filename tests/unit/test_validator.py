@@ -99,18 +99,19 @@ def test_scale_conversion_of_the_value_is_unverified():
     assert v[0].status == "UNVERIFIED"
 
 
-# D10 / U5: line breaks inside a sentence ---------------------------------------
+# D8 (lower-case continuation rule, 2026-12-03): a line break inside a quote is
+# accepted only when the next line starts with a lower-case letter.
 
-def test_break_before_a_dollar_amount_inside_a_sentence_verifies():
+def test_break_before_a_dollar_amount_is_unverified_because_a_row_may_start_that_way():
     pages = _pages("Diluted EPS for FY2025 was\n$2.21 for the quarter.")
     v = validate_figures([_fig("diluted EPS", "$2.21", 1, "Diluted EPS for FY2025 was $2.21 for the quarter.")], pages)
-    assert v[0].status == "VERIFIED"
+    assert v[0].status == "UNVERIFIED"
 
 
-def test_break_before_a_capital_letter_inside_a_sentence_verifies():
+def test_break_before_a_capital_letter_is_unverified_because_it_may_be_a_new_row():
     pages = _pages("Diluted EPS for FY2025 was $2.21\nAs reported in the quarter.")
     v = validate_figures([_fig("diluted EPS", "$2.21", 1, "Diluted EPS for FY2025 was $2.21 As reported in the quarter.")], pages)
-    assert v[0].status == "VERIFIED"
+    assert v[0].status == "UNVERIFIED"
 
 
 def test_quote_running_from_one_table_row_into_the_next_is_unverified_by_the_pipe_rule():

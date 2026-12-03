@@ -30,10 +30,11 @@ _SCALE = {None: 1.0, "million": 1.0, "m": 1.0, "billion": 1000.0, "bn": 1000.0,
 
 
 def _on_page(quote: str, pages, number: int) -> bool:
-    """The quote must appear on the stated page. It may wrap onto a new line inside a
-    sentence, whatever the next line starts with (D8). Neither line may be a table row,
-    so a quote that runs from one table row into the next is rejected (R7 step 2). A line
-    that ends in a hyphen may not break, so a word split at the break is UNVERIFIED (D10)."""
+    """The quote must appear on the stated page. It may wrap onto a new line only inside a
+    sentence: the next line must start with a lower-case letter (D8, 2026-12-03). That
+    rule also rejects a quote that runs from one table row into the next when the PDF text
+    has no "|" (NF1). Neither line may be a table row, and a line that ends in a hyphen may
+    not break, so a word split at the break is UNVERIFIED (D10)."""
     flat_q = " ".join(quote.split())
     if len(flat_q) < 20 or len(flat_q.split()) < 3:
         return False  # an empty or fragment quote proves nothing (R8)
@@ -57,7 +58,7 @@ def _on_page(quote: str, pages, number: int) -> bool:
         for b, k in breaks:
             if start <= b < end:
                 before, after = lines[k], lines[k + 1]
-                if "|" in before or "|" in after or before.endswith("-"):
+                if "|" in before or "|" in after or before.endswith("-") or not after[:1].islower():
                     ok = False
                     break
         if ok:

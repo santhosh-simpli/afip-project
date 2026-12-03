@@ -332,3 +332,19 @@ def test_sentence_wrapped_onto_a_lowercase_continuation_line_still_verifies():
     pages = [Page(1, "Operating income for FY2025\nwas $402.5 million.")]
     v = validate_figures([_fig("operating income", "$402.5", 1, "Operating income for FY2025 was $402.5 million.")], pages)
     assert v[0].status == "VERIFIED"
+
+
+# NF1 (vet-reviews): a table row with no pipe characters must not be joined to the next row.
+# A real PDF table extracts with no "|", so the row break must be found from the next line's start.
+
+def test_figure_quote_crossing_table_rows_without_pipes_is_unverified():
+    pages = [Page(1, "Revenue FY2025 $2,465.8\nNet income FY2025 $212.7")]
+    v = validate_figures([_fig("revenue", "$2,465.8", 1, "Revenue FY2025 $2,465.8 Net income FY2025 $212.7")], pages)
+    assert v[0].status == "UNVERIFIED"
+
+
+def test_risk_quote_crossing_table_rows_without_pipes_is_unverified():
+    pages = [Page(1, "Guidance FY2026 5%\nNet income FY2026 3%")]
+    v = validate_risks([RiskProposal(category="guidance", page=1,
+                                     quote="Guidance FY2026 5% Net income FY2026 3%")], pages)
+    assert v[0].status == "UNVERIFIED"
