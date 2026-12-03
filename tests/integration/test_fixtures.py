@@ -40,3 +40,14 @@ def test_every_figure_in_a_released_brief_has_a_quote_found_on_its_page(name, tm
             assert fig["quote"] in pages[fig["page"]]
     assert "$999,999" not in brief
 
+
+def test_escalation_report_names_both_values_and_both_pages(tmp_path):
+    # AE5 / R10: a discrepancy escalates with both values and both pages in the report.
+    name = "level_04_harbor_cross_document_discrepancy"
+    client = FakeClaude(reply=(REPLIES / f"{name}.json").read_text(encoding="utf-8"))
+    code, result = run(FIX / f"{name}.pdf", tmp_path, CFG, client, audit_path=tmp_path / "audit.jsonl")
+    assert (code, result) == (2, "escalated_to_analyst")
+    report = (tmp_path / "conflict-report.md").read_text(encoding="utf-8")
+    assert "$2,104.0" in report and "$2,140.0" in report
+    assert "page 1" in report and "page 2" in report
+    assert not (tmp_path / "brief.md").exists()

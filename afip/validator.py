@@ -16,18 +16,24 @@ _RANGE = re.compile(
 _TERMINATOR = re.compile(r"[.!?](?=\s|$)")
 _THRESHOLD = 0.001  # 0.1% of the larger magnitude (R10)
 _AMOUNT = re.compile(
-    r"^\s*(-?)\s*\$?\s*(-?\d[\d,]*(?:\.\d+)?)\s*(million|billion|thousand|bn|m|k|%)?\s*$",
+    r"^\s*(-?)\s*\$?\s*(-?\d[\d,]*(?:\.\d+)?)\s*(million|billion|thousand|bn|m|k|%|percent)?\s*$",
+    re.IGNORECASE,
+)
+# The first amount inside a longer value, such as "about $2,457.0" or "12 percent".
+_FIRST_AMOUNT = re.compile(
+    r"-?\$?\s?\d[\d,]*(?:\.\d+)?\s*(?:million|billion|thousand|bn|m|k|%|percent)?(?![A-Za-z])",
     re.IGNORECASE,
 )
 # Scale to millions for $ amounts; percentages compare on their own scale.
 _SCALE = {None: 1.0, "million": 1.0, "m": 1.0, "billion": 1000.0, "bn": 1000.0,
-          "thousand": 0.001, "k": 0.001, "%": 1.0}
+          "thousand": 0.001, "k": 0.001, "%": 1.0, "percent": 1.0}
 
 
 def _on_page(quote: str, pages, number: int) -> bool:
-    """The quote must appear on the stated page. It may wrap onto a new line only
-    inside a sentence: the next line must start in lower case and neither line may
-    be a table row. A quote that runs from one table row into the next is rejected (R7 step 2)."""
+    """The quote must appear on the stated page. It may wrap onto a new line inside a
+    sentence, whatever the next line starts with (D8). Neither line may be a table row,
+    so a quote that runs from one table row into the next is rejected (R7 step 2). A line
+    that ends in a hyphen may not break, so a word split at the break is UNVERIFIED (D10)."""
     flat_q = " ".join(quote.split())
     if len(flat_q) < 20 or len(flat_q.split()) < 3:
         return False  # an empty or fragment quote proves nothing (R8)
@@ -51,7 +57,7 @@ def _on_page(quote: str, pages, number: int) -> bool:
         for b, k in breaks:
             if start <= b < end:
                 before, after = lines[k], lines[k + 1]
-                if "|" in before or "|" in after or not after[:1].islower():
+                if "|" in before or "|" in after or before.endswith("-"):
                     ok = False
                     break
         if ok:
@@ -149,9 +155,14 @@ def _figure_status(f, pages) -> str:
 
 
 def _parse(value: str):
-    """Return the amount in millions (or percent), or None if the form is not recognised."""
-    m = _AMOUNT.match(value or "")
-    if not m:
+    """Return the amount in millions (or percent), or None if no amount can be read.
+    A value that is not a bare amount is read from its first amount (for example 'about $2,457.0')."""
+    text = (value or "").strip()
+    m = _AMOUNT.match(text)
+    if m is None:
+        found = _FIRST_AMOUNT.search(text)
+        m = _AMOUNT.match(found.group(0).strip()) if found else None
+    if m is None:
         return None
     sign = -1.0 if m.group(1) == "-" else 1.0
     number = float(m.group(2).replace(",", ""))
@@ -164,13 +175,24 @@ def _period_key(period: str) -> str:
     return re.sub(r"fiscal|fy|\s", "", (period or "").lower())
 
 
+def _unit_kind(value: str) -> str:
+    """'%' for a percentage, '$' for a dollar amount, 'bare' for a number with no unit sign.
+    Only values of the same kind are compared, so a percentage is never set against a dollar amount."""
+    v = (value or "").lower()
+    if "%" in v or "percent" in v:
+        return "%"
+    if "$" in v:
+        return "$"
+    return "bare"
+
+
 def validate_figures(figures, pages):
     statuses = [_figure_status(f, pages) for f in figures]
-    # R10: compare VERIFIED mentions of the same metric and period only.
+    # R10 / D7: every proposal whose quote is on its stated page takes part, whether or not it verified.
     groups = {}
-    for i, (f, s) in enumerate(zip(figures, statuses)):
-        if s == "VERIFIED":
-            groups.setdefault((f.metric, _period_key(f.period)), []).append(i)
+    for i, f in enumerate(figures):
+        if _on_page(f.quote, pages, f.page):
+            groups.setdefault((f.metric, _period_key(f.period), _unit_kind(f.value)), []).append(i)
     for idxs in groups.values():
         if len(idxs) < 2:
             continue
